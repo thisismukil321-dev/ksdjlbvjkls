@@ -1,0 +1,116 @@
+/* Minimal, unobtrusive overlay styles */
+
+#ai-assistant-overlay {
+	all: initial;
+	position: fixed;
+	right: 16px;
+	bottom: 16px;
+	z-index: 2147483647;
+	font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+#ai-assistant-overlay .container {
+	box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+	border: 1px solid rgba(0,0,0,0.08);
+	border-radius: 12px;
+	background: #ffffff;
+	width: 520px;
+	max-height: 75vh;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+#ai-assistant-overlay .header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 12px;
+	background: #111827;
+	color: #fff;
+	font-weight: 600;
+	font-size: 14px;
+}
+
+#ai-assistant-overlay .header .controls { display:flex; gap:6px; align-items:center; }
+
+#ai-assistant-overlay .close-btn {
+	background: transparent;
+	border: none;
+	color: #fff;
+	cursor: pointer;
+	font-size: 16px;
+}
+
+#ai-assistant-overlay .messages {
+	padding: 12px;
+	overflow: auto;
+	flex: 1;
+	background: #f9fafb;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+#ai-assistant-overlay .message { margin: 8px 0; }
+#ai-assistant-overlay .from-user { color: #111827; }
+#ai-assistant-overlay .from-ai { color: #065f46; }
+
+#ai-assistant-overlay .composer {
+	display: flex;
+	gap: 8px;
+	padding: 10px;
+	border-top: 1px solid #e5e7eb;
+	background: #fff;
+}
+
+#ai-assistant-overlay .composer textarea {
+	flex: 1;
+	resize: none;
+	height: 96px;
+	padding: 10px;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	font-size: 14px;
+	outline: none;
+}
+
+#ai-assistant-overlay .composer .icon-btn {
+	background: #f3f4f6;
+	color: #111827;
+	border: 1px solid #e5e7eb;
+	padding: 10px 12px;
+	border-radius: 8px;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+#ai-assistant-overlay .composer .send-btn {
+	background: #2563eb;
+	color: #fff;
+	border: none;
+	padding: 10px 12px;
+	border-radius: 8px;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+#ai-assistant-overlay .icon-active { background:#dbeafe; border-color:#93c5fd; }
+#ai-assistant-overlay .recording { background:#fee2e2; border-color:#fecaca; color:#991b1b; }
+
+#ai-assistant-toggle {
+	position: fixed;
+	right: 16px;
+	bottom: 16px;
+	z-index: 2147483646;
+	background: #2563eb;
+	color: #fff;
+	border: none;
+	padding: 10px 12px;
+	border-radius: 999px;
+	cursor: pointer;
+	box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 600px) {
+	#ai-assistant-overlay .container { width: 92vw; max-height: 70vh; }
+}

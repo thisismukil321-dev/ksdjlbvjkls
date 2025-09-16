@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>AI Assistant Options</title>
+		<style>
+			body { font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica, Arial; margin: 24px; max-width: 720px; }
+			label { display:block; font-weight:600; margin-top: 16px; }
+			input[type=text], input[type=number], select { width: 100%; padding: 10px; border:1px solid #e5e7eb; border-radius:8px; }
+			.small { color:#6b7280; font-size:12px; }
+			button { margin-top:16px; background:#2563eb; color:#fff; border:none; padding:10px 14px; border-radius:8px; cursor:pointer; font-weight:600; }
+			.success { color:#065f46; }
+			.error { color:#991b1b; }
+			.row { display:flex; align-items:center; gap:10px; margin-top:12px; }
+		</style>
+	</head>
+	<body>
+		<h2>AI Assistant Options</h2>
+		<p class="small">Store your API key locally using Chrome Sync Storage. Keys never leave your device except when calling your configured API.</p>
+		<label>API Key</label>
+		<input id="apiKey" type="text" placeholder="sk-...">
+		<label>API Base URL</label>
+		<input id="apiBaseUrl" type="text" placeholder="https://api.openai.com">
+		<label>Model</label>
+		<input id="model" type="text" placeholder="gpt-4o-mini">
+
+		<div class="row">
+			<input id="chatOnly" type="checkbox">
+			<label for="chatOnly" style="margin:0; font-weight:500;">Chat + Voice only (hide actions/page)</label>
+		</div>
+		<div class="row">
+			<input id="autoSpeak" type="checkbox">
+			<label for="autoSpeak" style="margin:0; font-weight:500;">Auto read aloud AI responses</label>
+		</div>
+		<label>Voice language</label>
+		<select id="voiceLang">
+			<option value="">System default (document language)</option>
+			<option value="en-US">English (US)</option>
+			<option value="en-GB">English (UK)</option>
+			<option value="ta-IN">Tamil (India)</option>
+			<option value="hi-IN">Hindi (India)</option>
+			<option value="es-ES">Spanish (Spain)</option>
+			<option value="fr-FR">French</option>
+			<option value="de-DE">German</option>
+		</select>
+
+		<div class="row">
+			<input id="includePage" type="checkbox">
+			<label for="includePage" style="margin:0; font-weight:500;">Include page content by default</label>
+		</div>
+		<div class="row">
+			<input id="autoActionMode" type="checkbox">
+			<label for="autoActionMode" style="margin:0; font-weight:500;">Enable Action Mode by default</label>
+		</div>
+
+		<h3>Shopping Assistant</h3>
+		<div class="row">
+			<input id="shopEnabled" type="checkbox">
+			<label for="shopEnabled" style="margin:0; font-weight:500;">Enable Intelligent Shopping Assistant</label>
+		</div>
+		<label>Budget (max price)</label>
+		<input id="shopBudget" type="number" min="0" step="1" placeholder="1000">
+		<label>Preferred brands (comma-separated)</label>
+		<input id="shopBrands" type="text" placeholder="Nike, Adidas">
+		<label>Sizes (e.g., US 9; or S,M,L)</label>
+		<input id="shopSizes" type="text" placeholder="US 9, M">
+
+		<label>Max page characters to include</label>
+		<input id="pageCharLimit" type="number" min="500" step="500" placeholder="4000">
+
+		<button id="save">Save</button>
+		<div id="status" class="small"></div>
+		<script src="options.js"></script>
+	</body>
+</html>

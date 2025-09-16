@@ -1,0 +1,41 @@
+{
+	"manifest_version": 3,
+	"name": "AI Assistant Bot",
+	"description": "An AI assistant overlay that helps you on any website.",
+	"version": "0.1.0",
+	"action": {
+		"default_title": "AI Assistant",
+		"default_popup": "popup.html"
+	},
+	"background": {
+		"service_worker": "background.js",
+		"type": "module"
+	},
+	"options_page": "options.html",
+	"permissions": [
+		"storage",
+		"activeTab",
+		"scripting"
+	],
+	"host_permissions": [
+		"https://api.openai.com/*",
+		"<all_urls>"
+	],
+	"content_scripts": [
+		{
+			"matches": ["<all_urls>"],
+			"js": ["content/content.js"],
+			"css": ["content/content.css"],
+			"run_at": "document_idle"
+		}
+	],
+	"commands": {
+		"toggle-assistant-overlay": {
+			"suggested_key": {
+				"default": "Alt+K",
+				"mac": "Alt+K"
+			},
+			"description": "Toggle AI assistant overlay"
+		}
+	}
+}

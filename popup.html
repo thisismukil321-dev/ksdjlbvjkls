@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>AI Assistant</title>
+		<style>
+			body { font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica, Arial; margin: 12px; }
+			button { background:#2563eb; color:#fff; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; }
+			input[type=text] { width: 100%; padding: 8px; border:1px solid #e5e7eb; border-radius:8px; }
+			.row { display:flex; gap:8px; }
+		</style>
+		</head>
+	<body>
+		<h3>AI Assistant</h3>
+		<div class="row">
+			<button id="toggle">Toggle Overlay</button>
+		</div>
+		<div style="height:8px"></div>
+		<input id="quick" type="text" placeholder="Quick ask (sends to overlay)">
+		<script src="popup.js"></script>
+	</body>
+</html>
